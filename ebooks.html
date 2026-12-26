@@ -684,7 +684,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let list = allBooks.filter(b => {
       if (selCat !== 'all' && b.category_slug !== selCat) return false;
       const pr = RC.calcPromo(b.code, b.price_thb, allPromos);
-      if (selTab === 'featured' && !(b.is_featured || b.is_editor_pick)) return false;
+      if (selTab === 'featured' && !b.is_editor_pick) return false;
       if (selTab === 'promo' && !pr.promo) return false;
       return true;
     });
