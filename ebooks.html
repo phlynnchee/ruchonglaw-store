@@ -352,9 +352,9 @@ footer a:hover { color: var(--gold-light); }
   <main>
 <section class="page-hero">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--gold-light);background:rgba(198,155,58,0.2);">ฉบับสมบูรณ์ 45–55 หน้า · ภาพประกอบทั้งเล่ม · Anti-Piracy Reader</span>
-    <h1>หน้าร้าน E-Book ภาพประกอบ &amp; โปรโมชัน</h1>
-    <p>เนื้อหาครบถ้วน อ่านง่ายภาษาชาวบ้าน มีภาพประกอบและแผนภาพตลอดทั้งเล่ม พร้อมตัวอย่างอ่านฟรี 8 หน้าทุกเล่ม แผ่นพับเช็กลิสต์แจกฟรี และระบบรีวิวเฉพาะผู้ซื้อยืนยันสิทธิ์เท่านั้น</p>
+    <span class="eyebrow" style="color:var(--gold-light);background:rgba(198,155,58,0.2);">หนังสืออ้างอิงฉบับสมบูรณ์ 200+ หน้า/เล่ม · แบบพิมพ์ศาลและสัญญาจริง · Anti-Piracy Reader</span>
+    <h1>หน้าร้านหนังสือ E-Book กฎหมายฉบับสมบูรณ์</h1>
+    <p>จัดทำรูปเล่มมาตรฐานหนังสือพ็อกเก็ตบุ๊ก A5 (TH SarabunPSK) พร้อมสารบัญเลขหน้าจริง ตัวอย่างคำฟ้อง-คำให้การ-สัญญาฉบับเต็ม และประมวลตัวบทกฎหมายท้ายเล่ม กดทดลองอ่านฟรี 15 หน้าแรกได้ทันทีทุกเล่ม</p>
   </div>
 </section>
 
@@ -724,7 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           ${pr.promo ? `<div style="font-size:0.79rem;color:#b91c1c;font-weight:700;" data-cd="${RC.esc(pr.promo.ends_at)}"></div>` : ''}
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-            <button type="button" class="btn btn-outline btn-sm" data-preview-code="${RC.esc(b.code)}">📖 อ่านฟรี 8 หน้า</button>
+            <button type="button" class="btn btn-outline btn-sm" data-preview-code="${RC.esc(b.code)}">📖 ทดลองอ่านฟรี 15 หน้า</button>
             <a data-line-url href="${RC.esc(RC.safeUrl(set?.line_oa_url) || RC.LINE_URL)}" target="_blank" rel="noopener" class="btn btn-line btn-sm">สั่งซื้อ (${RC.esc(b.code)})</a>
           </div>
         </div>
