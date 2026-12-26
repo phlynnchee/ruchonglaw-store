@@ -798,7 +798,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Populate grant checkboxes & selects
     document.getElementById('gBooksBox').innerHTML = (catRes.ebooks||[]).map(b => `<label style="display:flex;align-items:center;gap:6px;background:var(--ivory);padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-weight:700;"><input type="checkbox" name="gCode" value="${RC.esc(b.code)}" /> ${RC.esc(b.code)}</label>`).join('');
     document.getElementById('bkCat').innerHTML = (catRes.categories||[]).map(c => `<option value="${RC.esc(c.slug)}">${RC.esc(c.name)}</option>`).join('');
-    document.getElementById('prBook').innerHTML = `<option value="ALL">ทุกเล่มทั้งร้าน</option><option value="BUNDLE">BUNDLE (ครบชุด 3 เล่ม)</option>` + (catRes.ebooks||[]).map(b => `<option value="${RC.esc(b.code)}">${RC.esc(b.code)} — ${RC.esc(b.title.slice(0,26))}</option>`).join('');
+    document.getElementById('prBook').innerHTML = `<option value="ALL">ทุกเล่มทั้งร้าน</option><option value="BUNDLE">BUNDLE (ครบชุด 4 เล่ม)</option><option value="HOME">HOME (ชุดสามัญประจำบ้าน 3 เล่ม)</option>` + (catRes.ebooks||[]).map(b => `<option value="${RC.esc(b.code)}">${RC.esc(b.code)} — ${RC.esc(b.title.slice(0,26))}</option>`).join('');
 
     renderCustomers(); renderBooks(); renderPromos(); renderSettings(); renderReviews();
   }

@@ -352,9 +352,9 @@ footer a:hover { color: var(--gold-light); }
   <main>
 <section class="page-hero">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--gold-light);background:rgba(198,155,58,0.2);">ฉบับสมบูรณ์ 20+ หน้า · Anti-Piracy Reader</span>
-    <h1>หน้าร้าน E-Book &amp; โปรโมชัน</h1>
-    <p>ราคาโปรโมชันคำนวณสดตามตารางเวลาจริง พร้อมตัวอย่างอ่านฟรี 3 หน้า โบนัสถามความรู้กฎหมายทั่วไป 7 วัน และระบบรีวิวเฉพาะผู้ซื้อยืนยันสิทธิ์เท่านั้น</p>
+    <span class="eyebrow" style="color:var(--gold-light);background:rgba(198,155,58,0.2);">ฉบับสมบูรณ์ 45–55 หน้า · ภาพประกอบทั้งเล่ม · Anti-Piracy Reader</span>
+    <h1>หน้าร้าน E-Book ภาพประกอบ &amp; โปรโมชัน</h1>
+    <p>เนื้อหาครบถ้วน อ่านง่ายภาษาชาวบ้าน มีภาพประกอบและแผนภาพตลอดทั้งเล่ม พร้อมตัวอย่างอ่านฟรี 8 หน้าทุกเล่ม แผ่นพับเช็กลิสต์แจกฟรี และระบบรีวิวเฉพาะผู้ซื้อยืนยันสิทธิ์เท่านั้น</p>
   </div>
 </section>
 
@@ -362,17 +362,18 @@ footer a:hover { color: var(--gold-light); }
   <div class="wrap">
     <div id="bundleCard" style="background:linear-gradient(135deg,#0b1c36 0%,#163768 100%);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:26px;margin-bottom:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
       <div style="flex:1;min-width:260px;">
-        <span id="bndBadge" class="badge b-red">คุ้มที่สุด ลด 50%</span>
-        <h2 id="bndTitle" style="margin:8px 0 6px;color:#fff;">แพ็กครบชุด 3 เล่ม (PDF1 + PDF2 + PDF3)</h2>
-        <p style="margin:0;color:#dbeafe;font-size:0.95rem;">ครบทั้งอายัดบัญชี 72 ชม. · หมายศาลหนี้สิน/ดอกเบี้ย · แพ็กสัญญา SME &amp; PDPA พร้อมโบนัสสิทธิ์ถามความรู้กฎหมายทั่วไป 1 ประเด็นภายใน 7 วันหลังซื้อ</p>
+        <span id="bndBadge" class="badge b-red">คุ้มที่สุด ลด 59%</span>
+        <h2 id="bndTitle" style="margin:8px 0 6px;color:#fff;">ชุดครบจักรวาล 4 เล่ม (PDF1 + PDF2 + PDF3 + PDF4)</h2>
+        <p style="margin:0;color:#dbeafe;font-size:0.95rem;">ครบทั้งอายัดบัญชี 72 ชม. · หมายศาล/หนี้/คืนรถ · เพื่อนบ้าน/ด่าประจาน/ด่านตรวจ/มรดก · และ 8 แม่แบบสัญญา SME + PDPA พร้อมไฟล์ Word/Docs แก้ไขได้จริง</p>
+        <div style="margin-top:10px;font-size:0.86rem;color:#fde68a;">💡 มีแพ็กย่อย <strong>ชุดสามัญประจำบ้าน 3 เล่ม (PDF1+PDF2+PDF3)</strong> ราคาพิเศษเพียง <strong>499฿</strong> (พิมพ์รหัส <strong>HOME</strong> ทาง LINE OA)</div>
       </div>
       <div style="text-align:right;min-width:210px;">
         <div class="price-row" style="justify-content:flex-end;">
-          <span id="bndOld" style="color:#94a3b8;text-decoration:line-through;font-size:1.1rem;">990฿</span>
-          <span id="bndNow" style="color:var(--gold-light);font-size:2.4rem;font-weight:900;line-height:1;">499฿</span>
+          <span id="bndOld" style="color:#94a3b8;text-decoration:line-through;font-size:1.1rem;">1,920฿</span>
+          <span id="bndNow" style="color:var(--gold-light);font-size:2.4rem;font-weight:900;line-height:1;">790฿</span>
         </div>
         <div id="bndTimer" class="countdown" style="font-size:0.84rem;color:#fde68a;margin:6px 0 12px;"></div>
-        <a data-line-url href="https://lin.ee/yWV8szP" target="_blank" rel="noopener" class="btn btn-line">สั่ง BUNDLE ทาง LINE OA</a>
+        <a data-line-url href="https://lin.ee/yWV8szP" target="_blank" rel="noopener" class="btn btn-line">สั่งชุด 4 เล่ม (MASTER) ทาง LINE OA</a>
       </div>
     </div>
 
@@ -652,12 +653,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const catName = slug => (allCats.find(c => c.slug === slug)?.name) || 'กฎหมายทั่วไป';
 
   // Bundle promo
-  const regBundle = set?.bundle_regular_thb || 990;
+  const regBundle = set?.bundle_regular_thb || 1920;
   const bp = RC.calcPromo('BUNDLE', regBundle, allPromos);
   if (set?.bundle_title) document.getElementById('bndTitle').textContent = set.bundle_title;
   document.getElementById('bndOld').textContent = RC.fmtNum(bp.regularPrice) + '฿';
   document.getElementById('bndNow').textContent = RC.fmtNum(bp.finalPrice) + '฿';
-  document.getElementById('bndBadge').textContent = bp.promo ? ('🔥 ' + (bp.promo.badge_text || ('ลด ' + bp.pctOff + '%'))) : 'ชุดสุดคุ้ม 3 เล่ม';
+  document.getElementById('bndBadge').textContent = bp.promo ? ('🔥 ' + (bp.promo.badge_text || ('ลด ' + bp.pctOff + '%'))) : 'ชุดสุดคุ้ม 4 เล่ม';
   if (bp.promo) {
     const tick = () => { document.getElementById('bndTimer').textContent = 'หมดเขตโปรใน ' + RC.formatCountdown(bp.promo.ends_at); };
     tick(); setInterval(tick, 1000);
@@ -723,7 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           ${pr.promo ? `<div style="font-size:0.79rem;color:#b91c1c;font-weight:700;" data-cd="${RC.esc(pr.promo.ends_at)}"></div>` : ''}
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-            <button type="button" class="btn btn-outline btn-sm" data-preview-code="${RC.esc(b.code)}">📖 อ่านฟรี 3 หน้า</button>
+            <button type="button" class="btn btn-outline btn-sm" data-preview-code="${RC.esc(b.code)}">📖 อ่านฟรี 8 หน้า</button>
             <a data-line-url href="${RC.esc(RC.safeUrl(set?.line_oa_url) || RC.LINE_URL)}" target="_blank" rel="noopener" class="btn btn-line btn-sm">สั่งซื้อ (${RC.esc(b.code)})</a>
           </div>
         </div>
