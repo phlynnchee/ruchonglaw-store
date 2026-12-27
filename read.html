@@ -396,6 +396,11 @@ footer a:hover { color: var(--gold-light); }
     </div>
     <div id="rdShelfErr" class="alert alert-err hidden"></div>
     <div id="rdBooksGrid" class="grid-3"></div>
+    <div id="rdBonusBox" class="card hidden" style="margin-top:24px;padding:22px;border:2px solid var(--gold);background:#fffdf8;">
+      <h2 style="margin:0 0 6px;color:var(--navy);font-size:1.25rem;">🎁 ของแถมสำหรับผู้ซื้อ (ดาวน์โหลดได้จริง)</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">ไฟล์เช็กลิสต์ PDF และไฟล์แม่แบบสัญญา Word (.doc) แก้ไขได้จริงสำหรับเล่มที่คุณปลดล็อกสิทธิ์แล้วเท่านั้น</p>
+      <div id="rdBonusList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;"></div>
+    </div>
   </div>
 
   <div id="rdViewerView" class="hidden">
@@ -442,7 +447,7 @@ footer a:hover { color: var(--gold-light); }
 </main>
 
   <div class="fab-wrap">
-    <a data-phone-slot data-phone-text-only="0" href="#" class="fab fab-call hidden">📞 <span data-phone-text>โทรปรึกษา</span></a>
+    <a data-phone-slot data-phone-text-only="0" href="tel:0957892485" class="fab fab-call">📞 <span data-phone-text>095-7892485</span></a>
     <a data-line-url href="https://lin.ee/yWV8szP" target="_blank" rel="noopener" class="fab fab-line">💬 LINE <span data-line-handle>@589rkvwb</span></a>
   </div>
 
@@ -452,8 +457,8 @@ footer a:hover { color: var(--gold-light); }
         <div>
           <h4>รู้ช่องส่องกฎหมาย</h4>
           <p style="margin:0 0 10px;color:#cbd5e1;">สื่อความรู้กฎหมายใกล้ตัวในรูปแบบบทความ คลิปวิดีโอสั้น E-Book ฉบับใช้งานจริง และช่องทางนัดหมายปรึกษาข้อกฎหมายอย่างโปร่งใส</p>
-          <p style="margin:0;">LINE OA: <strong data-line-handle>@589rkvwb</strong> &bull; เวลาทำการ: <span data-hours-text>ทุกวัน 09:00 – 19:00 น.</span></p>
-          <p data-phone-slot class="hidden" style="margin:6px 0 0;">โทรศัพท์: <a data-phone-slot href="#" style="color:#e5c77a;font-weight:700;"><span data-phone-text></span></a></p>
+          <p style="margin:0;">LINE OA: <strong data-line-handle>@589rkvwb</strong> &bull; เวลาทำการ: <span data-hours-text>เปิดบริการทุกวัน 24 ชั่วโมง</span></p>
+          <p data-phone-slot style="margin:6px 0 0;">โทรศัพท์: <a data-phone-slot href="tel:0957892485" style="color:#e5c77a;font-weight:700;"><span data-phone-text>095-7892485</span></a></p>
         </div>
         <div>
           <h4>เมนูหลัก</h4>
@@ -474,9 +479,6 @@ footer a:hover { color: var(--gold-light); }
             <li><a href="./admin.html" style="color:#94a3b8;">สำหรับผู้ดูแลระบบ</a></li>
           </ul>
         </div>
-      </div>
-      <div class="ftr-disc">
-        <strong>คำชี้แจงด้านจริยธรรมวิชาชีพ (ข้อบังคับสภาทนายความฯ พ.ศ. 2529 ข้อ 17–18):</strong> เนื้อหาบทความ คลิปวิดีโอ และ E-Book บนเว็บไซต์นี้จัดทำเพื่อให้ข้อมูลความรู้กฎหมายทั่วไปเพื่อการศึกษาเท่านั้น มิใช่คำปรึกษาเฉพาะคดี มิใช่การรับว่าความหรือการรับรองผลทางคดี และผลทางกฎหมายขึ้นอยู่กับข้อเท็จจริงและพยานหลักฐานเฉพาะเรื่อง กรุณานัดหมายปรึกษาทนายความโดยตรงก่อนดำเนินการทางกฎหมายจริง
       </div>
     </div>
   </footer>
@@ -685,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const deviceLabel = (navigator.platform || 'Web') + ' · ' + (navigator.userAgent || '').slice(0, 60);
 
-  let sessionToken = null, curProfile = null, curEnts = [], curCatalog = [], curReviews = [];
+  let sessionToken = null, curProfile = null, curEnts = [], curCatalog = [], curReviews = [], curBonusFiles = [];
   let verifyTimer = null, activePdfBytes = null, activePdfDoc = null, activeObserver = null, renderGeneration = 0, activeWm1 = '', activeWm2 = '', zoom = 1.35, rvRating = 5;
 
   const show = id => ['rdLoginView','rdShelfView','rdViewerView'].forEach(x => document.getElementById(x).classList.toggle('hidden', x !== id));
@@ -727,7 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
       errBox('rdLoginErr', j.error || 'ไม่สามารถเปิดสิทธิ์การอ่านได้');
       return;
     }
-    curProfile = j.profile; curEnts = j.entitlements || []; curCatalog = j.catalog || []; curReviews = j.user_reviews || [];
+    curProfile = j.profile; curEnts = j.entitlements || []; curCatalog = j.catalog || []; curReviews = j.user_reviews || []; curBonusFiles = j.bonus_files || [];
     document.getElementById('rdUserInfo').textContent = `${curProfile.display_name || curProfile.email} (${curProfile.email})${curProfile.is_admin ? ' · แอดมิน' : ''}`;
     renderShelf(); show('rdShelfView'); startHeartbeat();
   }
@@ -748,7 +750,52 @@ document.addEventListener('DOMContentLoaded', () => {
              : `<a class="btn btn-line btn-sm" href="${RC.LINE_URL}" target="_blank" rel="noopener">สั่งซื้อเล่มนี้ทาง LINE</a>`}
       </div>`;
     }).join('');
+
+    // Render authentic downloadable bonus files for owned books
+    const bonusBox = document.getElementById('rdBonusBox');
+    const bonusList = document.getElementById('rdBonusList');
+    const unlockedCodes = curCatalog.filter(b => curProfile.is_admin || unlockedSet.has(b.code)).map(b => b.code);
+    const items = [];
+    unlockedCodes.forEach(code => {
+      if (['PDF1','PDF2','PDF3','PDF4'].includes(code)) {
+        items.push(`<a class="btn btn-outline btn-sm" style="justify-content:flex-start;" href="./free_checklists/FREE_Checklist_${RC.esc(code)}.pdf" target="_blank" rel="noopener">📄 เช็กลิสต์ 1 หน้า ${RC.esc(code)} (PDF)</a>`);
+      }
+    });
+    curBonusFiles.forEach(bf => {
+      items.push(`<button type="button" class="btn btn-gold btn-sm" style="justify-content:flex-start;text-align:left;" data-bonus-id="${Number(bf.id)}" data-bonus-name="${RC.esc(bf.file_name)}">⬇ ${RC.esc(bf.title)} (.doc)</button>`);
+    });
+    if (items.length > 0 && bonusBox && bonusList) {
+      bonusList.innerHTML = items.join('');
+      bonusBox.classList.remove('hidden');
+    } else if (bonusBox) {
+      bonusBox.classList.add('hidden');
+    }
   }
+  document.getElementById('rdBonusList').addEventListener('click', async e => {
+    const btn = e.target.closest('button[data-bonus-id]');
+    if (!btn) return;
+    btn.disabled = true;
+    errBox('rdShelfErr', '');
+    try {
+      const r = await callFn('ebook-stream', { action: 'download_bonus', bonus_id: Number(btn.dataset.bonusId), device_id: deviceId });
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        errBox('rdShelfErr', j.error || 'ดาวน์โหลดไฟล์ของแถมไม่สำเร็จ');
+        return;
+      }
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = btn.dataset.bonusName || 'template.doc';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } finally {
+      btn.disabled = false;
+    }
+  });
   document.getElementById('rdBooksGrid').addEventListener('click', e => {
     const ob = e.target.closest('button[data-open-code]');
     if (ob) {
